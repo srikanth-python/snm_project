@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% block title %} <title>Dashboard</title>{% endblock %} 
+    
+  <link rel="stylesheet" href="{{url_for('static', filename='dashboard.css') }}"> 
+
+   {% block addcss %} {% endblock%}
+
+</head>
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">Notes<span>Hub</span></div>
+
+        <div class="nav-links">
+
+            <a href="{{url_for('dashboard')}}">Home</a>
+
+            <div class="dropdown">
+                <button class="dropbtn">Notes ▾</button>
+                <div class="dropdown-content">
+                    <a href="{{url_for('addnotes')}}">Add Notes</a>
+                    <a href="{{url_for('viewallnotes')}}">View All Notes</a>
+                    <a href="{{url_for('Getexceldata')}}">Get Excel Notes</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button class="dropbtn">File Module ▾</button>
+                <div class="dropdown-content">
+                    <a href="{{url_for('fileupload')}}">Upload File</a>
+                    <a href="{{url_for('viewallfiles')}}">View All Files</a>
+                </div>
+            </div>
+            {{session.get('user')}}
+
+            <form class="search-box" action="{{url_for('search')}}" method="GET">
+                <input type="text" name="search" placeholder="Search notes...">
+                <button type="submit">Search</button>
+            </form>
+
+            <a href="{{url_for('logout')}}" class="logout">Logout</a>
+
+        </div>
+    </nav>
+ {% with messages = get_flashed_messages() %}
+{%if messages %}
+{% for message in messages %}
+<center class="flash-message">{{message}}</center>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+    {% block content %} {#in this the content should change in the child class #}
+
+    <section class="welcome">
+
+        <h1>Welcome to Your Dashboard</h1>
+
+        <p>Manage your notes and files in one place.</p>
+
+        
+        {% endblock %}
+            
+                </section>
+            
+            </body>
+            </html>
+    

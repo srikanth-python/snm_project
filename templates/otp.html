@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP VERIFICATION</title>
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+.otp-container {
+    width: 380px;
+    padding: 45px 35px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.otp-container h1 {
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.otp-container p {
+    color: #c5d0e0;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #718096;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #c5d0e0;
+    letter-spacing: 1px;
+}
+
+input:focus {
+    border-color: #8b9cff;
+    box-shadow: 0 0 12px rgba(139, 156, 255, 0.5);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(118, 75, 162, 0.5);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+</style>
+</head>
+  {# {% with messages = get_flashed_messages() %}
+{%if messages %}
+{% for message in messages %}
+<center>{{message}}</center>
+{% endfor %}
+{% endif %}
+{% endwith %} #}
+<body>
+    <div class="otp-container">
+        <h1>OTP Verification</h1>
+        <p>Enter the OTP sent to your email</p>
+
+        <form method="POST">
+            <input type="text" name="otp" placeholder="Enter the OTP" required>
+            <button type="submit">Verify OTP</button>
+        </form>
+    </div>
+</body>
+</html>

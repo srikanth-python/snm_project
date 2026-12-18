@@ -1,0 +1,61 @@
+{% extends 'dashboard.html' %}
+
+{% block addcss %}
+<link rel="stylesheet" href="{{ url_for('static', filename='viewallnotes.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="notes-container">
+
+    <h1>All Files</h1>
+    <p>Manage your saved notes</p>
+
+    <table border="1" cellpadding="12" cellspacing="0">
+
+        <thead>
+            <tr>
+                <th>FID</th>
+                <th>Filename</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+           
+          {% for i in allfilesdata %}
+            <tr>
+                <td>{{i[0]}}</td>
+
+                <td>{{i[1]}}</td>
+
+                <td>{{i[2]}}</td>
+
+                <td>
+                    <a href="{{url_for('viewfile',fid=i[0])}}">
+                        View
+                    </a>
+
+                    |
+
+                    <a href="{{url_for('downloadfile',fid=i[0])}}">
+                        Download
+                    </a>
+
+                    |
+
+                    <a href="{{url_for('deletefile',fid=i[0])}}"
+                       onclick="return confirm('Are you sure you want to delete this File?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+           {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

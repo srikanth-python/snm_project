@@ -1,0 +1,35 @@
+{% extends 'dashboard.html'%}
+
+{% block title %} <title>Add Notes</title>{% endblock %}
+
+{% block addcss %}
+<link rel="stylesheet" href="{{ url_for('static', filename='addnotes.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="notes-container">
+
+    <h1>Add New Notes</h1>
+    <p class="subtitle">Create and save your notes here</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Title</label>
+        <input type="text" name="title"
+               placeholder="Enter note title" required>
+
+        <label>Description</label>
+        <textarea name="description"
+                  placeholder="Write your notes here..."
+                  rows="6" required></textarea>
+
+        
+
+        <button type="submit">Save Notes</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

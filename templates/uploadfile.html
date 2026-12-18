@@ -1,0 +1,31 @@
+{% extends 'dashboard.html'%}
+
+{% block title %} <title>Upload File</title>{% endblock %}
+
+{% block addcss %}
+<link rel="stylesheet" href="{{ url_for('static', filename='addnotes.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="notes-container">
+
+    <h1>Upload New File</h1>
+    <p class="subtitle">Create and save your notes here</p>
+
+    <form method="POST" enctype="multipart/form-data"> {#this mandotory in the files #}
+
+        <label>Title</label>
+        <input type="file" name="file"
+               placeholder="upload a file" required>
+
+    
+        
+
+        <button type="submit">Save File</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

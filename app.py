@@ -35,13 +35,27 @@ def register():
         username=request.form['username']
         useremail=request.form['useremail']
         userpassword=request.form['userpassword']
-        genotp=generateotp() #calling the function
-        userdetails={'username':username,'useremail':useremail,'userpassword':userpassword,'userotp':genotp}
-        subject='User validation OTP for SNM'
-        body=f'Use the Given OTP {genotp}'
-        send_mail(to=useremail,subject=subject,body=body)
-        # flash("OTP has been sent to the mail")
-        return redirect(url_for('otpverify',serverdata=endata(data=userdetails)))
+        try:
+            cursor=mydb.cursor(buffered=True)
+            cursor.execute('select count(*) from userdata where useremail=%s',[useremail])
+            email_count=cursor.fetchone()[0]
+            cursor.close()
+        except Exception as e:
+            print('Error',str(e))
+            flash('could not verify email')
+            return redirect(url_for('register'))
+        else:
+            if email_count==0:
+                genotp=generateotp() #calling the function
+                userdetails={'username':username,'useremail':useremail,'userpassword':userpassword,'userotp':genotp}
+                subject='User validation OTP for SNM'
+                body=f'Use the Given OTP {genotp}'
+                send_mail(to=useremail,subject=subject,body=body)
+                # flash("OTP has been sent to the mail")
+                return redirect(url_for('otpverify',serverdata=endata(data=userdetails)))
+            elif email_count==1:
+                flash('Email already exists')
+                return redirect(url_for('register'))
     return render_template('registerform.html')
 
 
